@@ -23,7 +23,7 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
       margin-bottom: 15px;
     }
-    
+
     .curfew-bar {
       display: flex;
       align-items: center;
@@ -60,6 +60,26 @@
       transition: width 0.3s ease;
     }
 
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .sync-status, .hist-status {
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .sync-status.ok { background: #e8f5e9; color: #2e7d32; }
+    .sync-status.saving { background: #e3f2fd; color: #1565c0; }
+    .sync-status.warn { background: #fff3e0; color: #e65100; }
+    .hist-status.loading { background: #eeeeee; color: #616161; }
+    .hist-status.ok { background: #e8f5e9; color: #2e7d32; }
+    .hist-status.bad { background: #ffebee; color: #b71c1c; }
+
     .nav-tabs {
       display: flex;
       gap: 10px;
@@ -80,7 +100,7 @@
       background: #2196F3;
       color: white;
     }
-    
+
     .floor-title {
       font-size: 18px;
       font-weight: bold;
@@ -96,7 +116,7 @@
       margin-bottom: 12px;
       box-shadow: 0 2px 5px rgba(0,0,0,0.05);
     }
-    
+
     .room-header {
       display: flex;
       justify-content: space-between;
@@ -105,7 +125,25 @@
       border-bottom: 1px dashed #ddd;
       padding-bottom: 6px;
     }
-    .room-title { font-size: 15px; font-weight: bold; color: #555; }
+    .room-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #555;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .room-card > .room-title { margin-bottom: 8px; }
+    .room-flag {
+      background: #e8eaf6;
+      color: #283593;
+      border: 1px solid #9fa8da;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: bold;
+    }
     .btn-room-ontime {
       background: #2196F3;
       color: white;
@@ -118,82 +156,79 @@
       touch-action: manipulation;
     }
 
-    .swipe-container {
-      position: relative;
-      overflow: hidden;
-      border-radius: 6px;
-      margin-bottom: 6px;
-      background: #222;
+    [data-hold-name], [data-hold-room] {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
-
-    .swipe-bg {
-      position: absolute;
-      top: 0; bottom: 0; left: 0; right: 0;
-      display: flex;
-      align-items: center;
-      font-weight: bold;
-      font-size: 12px;
-      color: white;
-      padding: 0 15px;
-      opacity: 0;
-      transition: opacity 0.1s ease;
-    }
-    .swipe-bg-right { background: #4CAF50; justify-content: flex-start; }
-    .swipe-bg-late { background: #FF9800; justify-content: flex-end; }
-    .swipe-bg-absent { background: #F44336; justify-content: flex-end; }
 
     .resident-row {
-      position: relative;
-      z-index: 2;
       background: #fff;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 10px;
-      touch-action: pan-y;
+      gap: 8px;
+      padding: 8px 4px;
+      border-bottom: 1px solid #eee;
       user-select: none;
       -webkit-user-select: none;
     }
+    .resident-row:last-child { border-bottom: none; }
 
     .resident-name-container {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
     }
     .resident-name { font-size: 15px; font-weight: 500; }
 
-    .offender-badge {
-      padding: 2px 6px;
+    .late-badge {
+      padding: 2px 7px;
       border-radius: 10px;
       font-size: 11px;
       font-weight: bold;
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      white-space: nowrap;
     }
-    .offender-badge.tier-1 {
+    .late-badge.small {
       background: #fffde7;
       color: #f57f17;
       border: 1px solid #fff59d;
     }
-    .offender-badge.tier-2 {
-      background: #fff3e0;
-      color: #e65100;
-      border: 1px solid #ffcc80;
-    }
-    .offender-badge.tier-3 {
+    .late-badge.big {
       background: #ffebee;
       color: #b71c1c;
-      border: 1px solid #ef9a9a;
-      box-shadow: 0 0 4px rgba(213, 0, 0, 0.2);
+      border: 2px solid #e53935;
+      font-size: 12px;
+      box-shadow: 0 0 5px rgba(213, 0, 0, 0.3);
     }
-    .offender-details {
-      font-size: 10px;
-      font-weight: normal;
-      opacity: 0.9;
+    .late-badge.week-big {
+      background: #b71c1c;
+      color: #fff;
+      font-size: 12px;
     }
-    
+    .late-badge.week-small {
+      background: #ef6c00;
+      color: #fff;
+      font-size: 12px;
+    }
+
+    .penalty-icon {
+      background: #ede7f6;
+      color: #4527a0;
+      border: 1px solid #b39ddb;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
     .btn-group { display: flex; gap: 6px; z-index: 10; }
     .btn {
       border: none;
@@ -209,12 +244,12 @@
     .btn-ontime { background: #4CAF50; }
     .btn-late { background: #FF9800; }
     .btn-reset { background: #757575; }
-    
+
     .badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; color: white; }
     .badge-ontime { background: #4CAF50; }
     .badge-late { background: #FF9800; }
     .badge-absent { background: #F44336; }
-    
+
     .bottom-actions {
       position: fixed;
       bottom: 0;
@@ -240,19 +275,6 @@
     }
     .btn-mark-all { background: #E91E63; }
     .btn-day-reset { background: #e53935; }
-
-    .sync-status {
-      margin-top: 10px;
-      font-size: 12px;
-      font-weight: bold;
-      padding: 4px 8px;
-      border-radius: 6px;
-      display: inline-block;
-    }
-    .sync-status.ok { background: #e8f5e9; color: #2e7d32; }
-    .sync-status.saving { background: #e3f2fd; color: #1565c0; }
-    .sync-status.warn { background: #fff3e0; color: #e65100; }
-
     .btn-summary { background: #5E35B1; }
 
     .toast {
@@ -292,31 +314,101 @@
       justify-content: center;
       padding: 15px;
     }
+    /* ignore the finger-lift right after a long-press opens a popup */
+    .modal.settling .modal-box { pointer-events: none; }
     .modal-box {
       background: white;
       border-radius: 12px;
       padding: 15px;
       width: 100%;
       max-width: 480px;
-      max-height: 85vh;
+      max-height: 88vh;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
+      gap: 10px;
     }
-    .modal-box h3 { margin-bottom: 10px; }
+    .modal-box h3 { margin-bottom: 2px; }
+    .modal-box h4 { margin-top: 6px; color: #555; }
     .modal-box pre {
       white-space: pre-wrap;
       font-size: 14px;
       overflow-y: auto;
+      max-height: 50vh;
       background: #f4f6f8;
       padding: 10px;
       border-radius: 8px;
-      margin-bottom: 12px;
       user-select: text;
       -webkit-user-select: text;
     }
+    .modal-box input[type="text"],
+    .modal-box input[type="number"],
+    .modal-box input[type="date"],
+    .modal-box input[type="time"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    .modal-box label { font-size: 13px; font-weight: bold; color: #555; display: block; margin-bottom: 4px; }
+    .modal-note { font-size: 13px; color: #666; }
     .modal-actions { display: flex; gap: 10px; }
     .btn-copy { background: #2196F3; }
     .btn-close { background: #757575; }
+    .btn-clear { background: #e53935; }
+    .btn-give { background: #5E35B1; }
+
+    .seg { display: flex; gap: 8px; }
+    .seg-btn {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid #ccc;
+      background: #fff;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .seg-btn.active { border-color: #5E35B1; background: #ede7f6; color: #4527a0; }
+
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .chip {
+      padding: 6px 12px;
+      border: 1px solid #b39ddb;
+      background: #f3e5f5;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .penalty-range { font-size: 13px; font-weight: bold; color: #4527a0; }
+
+    .penalty-item {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .penalty-item .pi-dates { color: #666; margin-top: 2px; }
+    .penalty-item .pi-reason { margin-top: 3px; font-style: italic; color: #444; }
+    .penalty-item .pi-status { font-weight: bold; margin-top: 2px; }
+    .pi-status.active { color: #4527a0; }
+    .pi-status.done { color: #2e7d32; }
+    .pi-status.ended { color: #e65100; }
+    .pi-buttons { display: flex; gap: 6px; margin-top: 6px; }
+    .pi-buttons button {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+    }
+    .pi-return { background: #43A047; }
+    .pi-delete { background: #9e9e9e; }
+    .empty-note { font-size: 13px; color: #888; }
 
     .hidden { display: none !important; }
   </style>
@@ -339,7 +431,10 @@
       </div>
     </div>
 
-    <div id="syncStatus" class="sync-status ok">All saved ✓</div>
+    <div class="status-row">
+      <div id="syncStatus" class="sync-status ok">All saved ✓</div>
+      <div id="histStatus" class="hist-status loading">Sync: loading...</div>
+    </div>
   </header>
 
   <div class="nav-tabs">
@@ -358,58 +453,199 @@
 
   <div id="toast" class="toast hidden"></div>
 
+  <!-- Summary popup -->
   <div id="summaryModal" class="modal hidden">
     <div class="modal-box">
       <h3>Tonight's summary</h3>
       <pre id="summaryText"></pre>
       <div class="modal-actions">
         <button class="btn-action btn-copy" id="copyBtn" onclick="copySummary()">Copy</button>
-        <button class="btn-action btn-close" onclick="closeSummary()">Close</button>
+        <button class="btn-action btn-close" onclick="closeModal('summaryModal')">Close</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Person popup: mashkon / knas -->
+  <div id="personModal" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="personModalName"></h3>
+      <div class="seg">
+        <button class="seg-btn active" id="segMashkon" onclick="setPenaltyType('mashkon')">🔒 Mashkon</button>
+        <button class="seg-btn" id="segKnas" onclick="setPenaltyType('knas')">💸 Knas</button>
+      </div>
+      <div>
+        <label for="penaltyNote">What / how much (optional)</label>
+        <input type="text" id="penaltyNote" placeholder="e.g. $2" maxlength="60">
+      </div>
+      <div>
+        <label for="penaltyReason">Why (one line, saved in the record)</label>
+        <input type="text" id="penaltyReason" placeholder="e.g. came in late 3 nights" maxlength="120">
+      </div>
+      <div>
+        <label for="penaltyDays">For how many days</label>
+        <input type="number" id="penaltyDays" min="1" max="90" value="1" oninput="updatePenaltyRange()">
+        <div class="chips">
+          <span class="chip" onclick="setPenaltyDays(1)">1</span>
+          <span class="chip" onclick="setPenaltyDays(2)">2</span>
+          <span class="chip" onclick="setPenaltyDays(3)">3</span>
+          <span class="chip" onclick="setPenaltyDays(5)">5</span>
+          <span class="chip" onclick="setPenaltyDays(7)">7</span>
+        </div>
+      </div>
+      <div class="penalty-range" id="penaltyRange"></div>
+      <button class="btn-action btn-give" onclick="givePenalty()">Give it</button>
+      <h4>History</h4>
+      <div id="penaltyHistory"></div>
+      <div class="modal-note">Only a mashkon shows an icon next to the name. A knas is kept in this history only. Saved in your Google Sheet (tabs _Penalties and _Rooms), so every device sees it.</div>
+      <button class="btn-action btn-close" onclick="closeModal('personModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Room popup: earlier lights out -->
+  <div id="roomModal" class="modal hidden">
+    <div class="modal-box">
+      <h3 id="roomModalTitle"></h3>
+      <div class="modal-note">Earlier lights-out for this room. Normal time: <b id="roomNormalTime"></b></div>
+      <div>
+        <label for="roomTime">Lights out at</label>
+        <input type="time" id="roomTime" value="21:30">
+      </div>
+      <div>
+        <label for="roomUntil">Until (this date included)</label>
+        <input type="date" id="roomUntil">
+      </div>
+      <div class="modal-actions">
+        <button class="btn-action btn-give" onclick="saveRoomOverride()">Save</button>
+        <button class="btn-action btn-clear" id="roomClearBtn" onclick="clearRoomOverride()">Remove</button>
+      </div>
+      <button class="btn-action btn-close" onclick="closeModal('roomModal')">Close</button>
     </div>
   </div>
 
   <script>
     const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw-YQRANEUGawLrKY8FLqrFQKPPXF13o7qsNwp8V6SZJf2WXtY53XKFaEfWr5_w7P632A/exec";
 
+    const BIG_LATE_MINS = 5; // 5+ minutes = big late, 4 or less = small late
+
     const initialData = [
       { floor: "First Floor", room: "Room 1", residents: ["Yosef Lazurus", "Mendel Landu", "Nachi Hoen", "Mendel Minkowitz"] },
-      { floor: "First Floor", room: "Room 2", residents: ["Yossi Andrusier", "Ahron Whilhelm", "Shmuel Simon", "Menachem Fishbein"] },
+      { floor: "First Floor", room: "Room 2", residents: ["Yossi Andrusier", "Ahron Whilhelm", "Shmuel Simon", "Yisrael Web"] },
       { floor: "First Floor", room: "Room 3", residents: ["Rafi Rud", "Hirsch Perlman", "Shmuel Sandman", "Yisrael Rubashkin"] },
-      { floor: "Second Floor", room: "Room 1", residents: ["Micha Lipskier", "Yakov Elisheveitz", "Dovber Mendelow", "Eli Chein", "Eli Edielkopf"] },
-      { floor: "Second Floor", room: "Room 2", residents: ["Yisrael Web", "Gabi Rosenstein"] },
+      { floor: "Second Floor", room: "Room 1", residents: ["Micha Lipskier", "Yisrael Elisheveitz", "Dovber Mendelow", "Eli Chein", "Eli Edielkopf"] },
+      { floor: "Second Floor", room: "Room 2", residents: ["Menachem Fishbein"] },
       { floor: "Second Floor", room: "Room 3", residents: ["Shlomo Tzweibel", "Zalmy Rosenfeld", "Zev Silverman", "Shneur Thaler"] },
       { floor: "Third Floor", room: "Room 1", residents: ["Mendel Raskin", "Moshe Greizman", "Levi Weirtzberg"] },
-      { floor: "Third Floor", room: "Room 2", residents: ["Mendel Bogart", "Mendel Borenstein", "Mendel Vishetzsky"] }
+      { floor: "Third Floor", room: "Room 2", residents: ["Gabi Rosenstein"] },
+      { floor: "Third Floor", room: "Room 3", residents: ["Mendel Bogart", "Mendel Borenstein", "Mendel Vishetzsky"] }
     ];
 
     const totalResidentCount = initialData.reduce((acc, current) => acc + current.residents.length, 0);
 
-    let checkIns = JSON.parse(localStorage.getItem('dormCheckIns')) || {};
-    // one-time fix for the old misspelled name
-    if (checkIns["Mednel Minkowitz"]) {
-      checkIns["Mendel Minkowitz"] = Object.assign({}, checkIns["Mednel Minkowitz"], { name: "Mendel Minkowitz" });
-      delete checkIns["Mednel Minkowitz"];
-      localStorage.setItem('dormCheckIns', JSON.stringify(checkIns));
-    }
-    let lastActiveDate = localStorage.getItem('lastActiveDate') || "";
-    let offenderData = {};
-    let isActionLocked = false;
+    // old name -> current name (keeps saved data attached to the right person)
+    const RENAMES = {
+      "Mednel Minkowitz": "Mendel Minkowitz",
+      "Yakov Elisheveitz": "Yisrael Elisheveitz"
+    };
 
-    // FIX: use the LOCAL date (not UTC via toISOString), with the 4 AM cutoff
-    function getAdjustedDate(now) {
-      const d = new Date(now);
-      if (d.getHours() < 4) {
-        d.setDate(d.getDate() - 1);
-      }
+    // ---------- small helpers ----------
+    function loadJSON(key, fallback) {
+      try {
+        const v = JSON.parse(localStorage.getItem(key));
+        return (v === null || v === undefined) ? fallback : v;
+      } catch (e) { return fallback; }
+    }
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function fmtDateStr(d) {
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
       return `${y}-${m}-${day}`;
     }
+    function parseDateStr(s) {
+      const p = String(s).split('-').map(Number);
+      return new Date(p[0], p[1] - 1, p[2], 12);
+    }
+    function addDays(s, n) {
+      const d = parseDateStr(s);
+      d.setDate(d.getDate() + n);
+      return fmtDateStr(d);
+    }
+    function shortDay(s) {
+      return parseDateStr(s).toLocaleDateString('en-US', { weekday: 'short' });
+    }
+    function shortDate(s) {
+      return parseDateStr(s).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    }
+    function fmtTime12(t) {
+      const parts = String(t).split(':').map(Number);
+      const h = parts[0], m = parts[1] || 0;
+      const ap = h >= 12 ? 'PM' : 'AM';
+      const hh = (h % 12 === 0) ? 12 : (h % 12);
+      return `${hh}:${String(m).padStart(2, '0')} ${ap}`;
+    }
+
+    // local date with the 4 AM cutoff (after midnight but before 4 AM still counts as yesterday)
+    function getAdjustedDate(now) {
+      const d = new Date(now);
+      if (d.getHours() < 4) {
+        d.setDate(d.getDate() - 1);
+      }
+      return fmtDateStr(d);
+    }
+    function todayStr() { return getAdjustedDate(new Date()); }
+
+    function applyRenames(obj) {
+      let changed = false;
+      Object.keys(RENAMES).forEach(oldName => {
+        if (obj[oldName]) {
+          const val = obj[oldName];
+          if (Array.isArray(val)) {
+            obj[RENAMES[oldName]] = (obj[RENAMES[oldName]] || []).concat(val);
+          } else {
+            obj[RENAMES[oldName]] = Object.assign({}, val, { name: RENAMES[oldName] });
+          }
+          delete obj[oldName];
+          changed = true;
+        }
+      });
+      return changed;
+    }
+
+    // ---------- saved state ----------
+    let checkIns = loadJSON('dormCheckIns', {});
+    if (applyRenames(checkIns)) saveJSON('dormCheckIns', checkIns);
+
+    // mashkon / knas, kept on this device only (never sent to Google Sheets)
+    let penalties = loadJSON('dormPenalties', {});
+    if (applyRenames(penalties)) saveJSON('dormPenalties', penalties);
+
+    // earlier lights-out per room: { "First Floor|Room 1": { time: "21:30", until: "2026-12-18" } }
+    let roomOverrides = loadJSON('dormRoomOverrides', {});
+    (function cleanOldOverrides() {
+      const t = todayStr();
+      let changed = false;
+      Object.keys(roomOverrides).forEach(k => {
+        if (!roomOverrides[k] || !roomOverrides[k].until || roomOverrides[k].until < t) {
+          delete roomOverrides[k];
+          changed = true;
+        }
+      });
+      if (changed) saveJSON('dormRoomOverrides', roomOverrides);
+    })();
+
+    let lastActiveDate = localStorage.getItem('lastActiveDate') || "";
+    let offenderData = {};        // { name: [ {date, mins}, ... ] }
+    let lastAttendanceDate = "";  // most recent previous night that has a sheet
+    let isActionLocked = false;
 
     function checkAutoReset() {
-      const currentDate = getAdjustedDate(new Date());
+      const currentDate = todayStr();
       if (lastActiveDate && lastActiveDate !== currentDate) {
         checkIns = {};
         localStorage.removeItem('dormCheckIns');
@@ -418,42 +654,205 @@
       localStorage.setItem('lastActiveDate', currentDate);
     }
 
-    // FIX: re-render once the late history arrives so the badges actually show
+    // ---------- error banner ----------
+    function showError(msg) {
+      let box = document.getElementById('errorBanner');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'errorBanner';
+        box.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:999;background:#b71c1c;color:#fff;font-size:12px;padding:8px 12px;';
+        box.onclick = () => box.remove();
+        document.body.appendChild(box);
+      }
+      box.textContent = "Error (tap to hide): " + msg;
+    }
+    window.addEventListener('error', (e) => showError(e.message + " (line " + e.lineno + ")"));
+    window.addEventListener('unhandledrejection', (e) => showError(String(e.reason)));
+
+    // ---------- late history from the sheet ----------
+    function setHistStatus(text, cls) {
+      const el = document.getElementById('histStatus');
+      if (!el) return;
+      el.textContent = text;
+      el.className = 'hist-status ' + cls;
+    }
+
+    // counts every queued/finished write, so a slow reply can't undo a newer change
+    let writeCounter = 0;
+    let lastStateSig = '';
+
+    // Take mashkons / knases / room times from the Google Sheet so every device matches
+    function applyServerState(srvPen, srvRooms) {
+      // one-time: upload anything this device saved before syncing existed
+      if (!localStorage.getItem('dormSyncMigrated')) {
+        const have = new Set();
+        Object.keys(srvPen).forEach(n => (Array.isArray(srvPen[n]) ? srvPen[n] : []).forEach(p => have.add(String(p.id))));
+        Object.keys(penalties).forEach(name => {
+          (penalties[name] || []).forEach(p => {
+            if (!have.has(String(p.id))) {
+              sendToGoogleSheet({ action: 'penalty_add', id: p.id, name: name, type: p.type, note: p.note || '', reason: p.reason || '', start: p.start, days: p.days, end: p.end });
+              if (p.returnedOn) sendToGoogleSheet({ action: 'penalty_return', id: p.id, returnedOn: p.returnedOn });
+            }
+          });
+        });
+        Object.keys(roomOverrides).forEach(k => {
+          const o = roomOverrides[k];
+          if (o && !srvRooms[k] && o.until >= todayStr()) {
+            sendToGoogleSheet({ action: 'room_set', key: k, time: o.time, until: o.until });
+          }
+        });
+        localStorage.setItem('dormSyncMigrated', '1');
+        if (sendQueue.length) return; // adopt the sheet's copy on the next sync, after these uploads finish
+      }
+
+      const np = {};
+      Object.keys(srvPen).forEach(n => {
+        if (!Array.isArray(srvPen[n])) return;
+        np[n] = srvPen[n].map(p => ({
+          id: String(p.id),
+          type: p.type === 'knas' ? 'knas' : 'mashkon',
+          note: p.note || '',
+          reason: p.reason || '',
+          start: p.start,
+          days: Number(p.days) || 1,
+          end: p.end,
+          returnedOn: p.returnedOn || null
+        }));
+      });
+      const nr = {};
+      Object.keys(srvRooms).forEach(k => {
+        const o = srvRooms[k];
+        if (o && o.time && o.until) nr[k] = { time: o.time, until: o.until };
+      });
+      penalties = np;
+      roomOverrides = nr;
+      saveJSON('dormPenalties', penalties);
+      saveJSON('dormRoomOverrides', roomOverrides);
+    }
+
     function fetchOffenderData() {
+      const stamp = writeCounter;
       fetch(GOOGLE_SHEET_WEB_APP_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "get_offenders" })
+        body: JSON.stringify({ action: "get_offenders", date: todayStr() })
       })
       .then(res => res.json())
       .then(data => {
-        const clean = {};
-        if (data && typeof data === 'object' && !Array.isArray(data)) {
-          Object.keys(data).forEach(k => {
-            if (Array.isArray(data[k])) clean[k] = data[k];
-          });
-        } else {
-          showError("Late history reply was not the expected format: " + JSON.stringify(data).slice(0, 200));
+        let raw = null;
+        let legacy = false;
+        let outdated = false;
+        let lastDate = '';
+
+        if (data && data.version >= 2 && data.history && typeof data.history === 'object') {
+          raw = data.history;
+          lastDate = data.lastDate || '';
+          if (data.version < 3) outdated = true;
+        } else if (data && typeof data === 'object' && !Array.isArray(data)) {
+          raw = data;
+          legacy = true;
         }
+
+        if (!raw) {
+          setHistStatus('Sync: bad reply', 'bad');
+          showError("Sync reply was not the expected format: " + JSON.stringify(data).slice(0, 200));
+          return;
+        }
+
+        const clean = {};
+        Object.keys(raw).forEach(name => {
+          if (!Array.isArray(raw[name])) return;
+          clean[name] = raw[name].map(e => {
+            if (e && typeof e === 'object') {
+              return { date: String(e.d || ''), mins: Number(e.m) || 0 };
+            }
+            const m = /(\d+)/.exec(String(e));
+            return { date: '', mins: m ? parseInt(m[1], 10) : 0 };
+          });
+        });
+
         offenderData = clean;
-        render();
+        lastAttendanceDate = lastDate;
+
+        if (legacy || outdated) {
+          setHistStatus('Sync: old script', 'bad');
+          showError("The Google Apps Script is an OLD version. Paste the new Code.gs and redeploy it (Deploy > Manage deployments > pencil > New version > Deploy).");
+        } else {
+          // only adopt the sheet's copy if nothing was changed here while we waited
+          if (writeCounter === stamp && sendQueue.length === 0) {
+            applyServerState(data.penalties || {}, data.rooms || {});
+          }
+          setHistStatus(`Synced ✓ (${Object.keys(clean).length} with lates)`, 'ok');
+        }
+
+        const sig = JSON.stringify([clean, lastDate, penalties, roomOverrides]);
+        if (sig !== lastStateSig) {
+          lastStateSig = sig;
+          render();
+          if (!document.getElementById('personModal').classList.contains('hidden')) renderPenaltyHistory();
+        }
       })
       .catch(err => {
-        console.log("Offender load error:", err);
-        showError("Could not load late history: " + err);
+        console.log("Sync error:", err);
+        setHistStatus('Sync: failed (using saved copy)', 'bad');
+        showError("Could not sync: " + err);
       });
     }
 
-    // Updates go to the sheet one at a time, in order. Unsent updates are
-    // saved on the phone and retried, so nothing is lost if the Wi-Fi drops.
-    let sendQueue = [];
-    try { sendQueue = JSON.parse(localStorage.getItem('dormSendQueue')) || []; } catch (e) { sendQueue = []; }
+    // Weekly info for one person: past 7 days (including tonight)
+    function getLateInfo(name) {
+      const today = todayStr();
+      const weekStart = addDays(today, -6);
+      const history = Array.isArray(offenderData[name]) ? offenderData[name] : [];
+      const entries = history.filter(e => !e.date || (e.date >= weekStart && e.date < today));
+      const rec = checkIns[name];
+      if (rec && rec.status === 'Late') {
+        entries.push({ date: today, mins: Number(rec.minutesLate) || 0 });
+      }
+      const big = entries.filter(e => e.mins >= BIG_LATE_MINS).length;
+      const small = entries.length - big;
+      const lastNight = lastAttendanceDate ? history.filter(e => e.date === lastAttendanceDate) : [];
+      return { entries, big, small, total: entries.length, lastNight };
+    }
+
+    function lastNightLabel() {
+      if (!lastAttendanceDate) return 'last night';
+      return lastAttendanceDate === addDays(todayStr(), -1) ? 'last night' : shortDay(lastAttendanceDate) + ' night';
+    }
+
+    function buildLateBadges(name) {
+      const info = getLateInfo(name);
+      const label = lastNightLabel();
+      let html = '';
+      info.lastNight.forEach(e => {
+        if (e.mins >= BIG_LATE_MINS) {
+          html += `<span class="late-badge big">⚠️ BIG LATE ${e.mins}m ${label}</span>`;
+        } else {
+          html += `<span class="late-badge small">⏱ ${e.mins > 0 ? e.mins + 'm ' : ''}late ${label}</span>`;
+        }
+      });
+      if (info.big >= 2) {
+        html += `<span class="late-badge week-big">🚨 ${info.big} BIG LATES THIS WEEK</span>`;
+      }
+      if (info.small >= 3) {
+        html += `<span class="late-badge week-small">🟠 ${info.small} SMALL LATES THIS WEEK</span>`;
+      }
+      return html;
+    }
+
+    function safeLateBadges(name) {
+      try { return buildLateBadges(name); } catch (err) { return ''; }
+    }
+
+    // ---------- sending to Google Sheets (queued, retried) ----------
+    let sendQueue = loadJSON('dormSendQueue', []);
+    if (!Array.isArray(sendQueue)) sendQueue = [];
     let isSending = false;
     let lastSendFailed = false;
     let retryTimer = null;
 
     function persistQueue() {
-      try { localStorage.setItem('dormSendQueue', JSON.stringify(sendQueue)); } catch (e) {}
+      saveJSON('dormSendQueue', sendQueue);
       updateSyncStatus();
     }
 
@@ -475,7 +874,8 @@
 
     function sendToGoogleSheet(payload) {
       // stamp the date now so a late retry still lands on the right day's sheet
-      sendQueue.push(Object.assign({}, payload, { date: getAdjustedDate(new Date()) }));
+      writeCounter++;
+      sendQueue.push(Object.assign({}, payload, { date: todayStr() }));
       persistQueue();
       processSendQueue();
     }
@@ -492,6 +892,7 @@
       })
       .then(() => {
         sendQueue.shift();
+        writeCounter++;
         lastSendFailed = false;
         isSending = false;
         persistQueue();
@@ -510,6 +911,7 @@
     window.addEventListener('online', processSendQueue);
     window.addEventListener('offline', updateSyncStatus);
 
+    // ---------- bulk actions ----------
     function manualClearDay() {
       if (confirm("Are you sure you want to reset all residents to Unmarked for today?")) {
         checkIns = {};
@@ -561,17 +963,37 @@
     }
 
     function saveState() {
-      localStorage.setItem('dormCheckIns', JSON.stringify(checkIns));
+      saveJSON('dormCheckIns', checkIns);
       render();
     }
 
-    function calculateLateMinutes(manualTime = null) {
-      const now = manualTime ? new Date(manualTime) : new Date();
-      const curfewVal = document.getElementById('curfewTime').value;
-      const [hours, minutes] = curfewVal.split(':');
-      
-      const curfewHour = parseInt(hours, 10);
-      const curfewMin = parseInt(minutes, 10);
+    // ---------- lights-out time (global + per-room override) ----------
+    function roomKey(floor, room) { return floor + '|' + room; }
+
+    function getActiveRoomOverride(floor, room) {
+      const o = roomOverrides[roomKey(floor, room)];
+      if (o && o.time && o.until && o.until >= todayStr()) return o;
+      return null;
+    }
+
+    function getRoomCurfew(floor, room) {
+      const o = getActiveRoomOverride(floor, room);
+      return o ? o.time : document.getElementById('curfewTime').value;
+    }
+
+    function roomFlagHtml(floor, room) {
+      const o = getActiveRoomOverride(floor, room);
+      if (!o) return '';
+      return `<span class="room-flag">🤫 ${fmtTime12(o.time)} · till ${shortDay(o.until)}</span>`;
+    }
+
+    function calculateLateMinutes(curfewVal) {
+      const now = new Date();
+      const val = curfewVal || document.getElementById('curfewTime').value;
+      const parts = val.split(':');
+
+      const curfewHour = parseInt(parts[0], 10);
+      const curfewMin = parseInt(parts[1], 10);
 
       const curfewDate = new Date(now);
       curfewDate.setHours(curfewHour, curfewMin, 0, 0);
@@ -587,12 +1009,13 @@
       return diffMins > 0 ? diffMins : 0;
     }
 
+    // ---------- check-in ----------
     function handleCheckIn(name, floor, room, status, manualMins = null, bulk = false) {
       if (!bulk) {
         if (isActionLocked) return false;
         if (status === 'Late') {
-          const prior = Array.isArray(offenderData[name]) ? offenderData[name].length : 0;
-          if (prior >= 2 && !confirm(`${name} already has ${prior} lates in the last 6 days.\n\nThis would be late #${prior + 1}. Mark as late?`)) {
+          const info = getLateInfo(name);
+          if (info.total >= 2 && !confirm(`${name} already has ${info.total} lates in the past week (${info.big} big, ${info.small} small).\n\nMark as late again?`)) {
             return false;
           }
         }
@@ -601,7 +1024,7 @@
 
       let lateMins = 0;
       if (status === 'Late') {
-        lateMins = manualMins !== null ? manualMins : calculateLateMinutes();
+        lateMins = manualMins !== null ? manualMins : calculateLateMinutes(getRoomCurfew(floor, room));
       }
 
       const record = { action: "save", name, status, minutesLate: lateMins };
@@ -612,7 +1035,7 @@
         sendToGoogleSheet(record);
         return true;
       }
-      
+
       saveState();
       sendToGoogleSheet(record);
 
@@ -628,6 +1051,7 @@
       sendToGoogleSheet({ action: "delete", name: name });
     }
 
+    // hold a button: On Time button = Absent, Late button = type the minutes
     function setupHoldEvents(element, onNormal, onHold) {
       let holdTimer = null;
       let isHoldTriggered = false;
@@ -655,111 +1079,270 @@
       element.addEventListener('touchend', () => clearTimeout(holdTimer), { passive: true });
     }
 
-    function attachSwipeHandler(container, resName, floor, room) {
-      const card = container.querySelector('.resident-row');
-      const bgRight = container.querySelector('.swipe-bg-right');
-      const bgLate = container.querySelector('.swipe-bg-late');
-      const bgAbsent = container.querySelector('.swipe-bg-absent');
+    // ---------- popups ----------
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('settling');
+      setTimeout(() => m.classList.remove('settling'), 450);
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
 
-      let startX = 0;
-      let currentX = 0;
-      let isDragging = false;
+    // ---------- long press on a name or a room number ----------
+    function setupLongPress() {
+      const HOLD_MS = 500;
+      let timer = null;
+      let startX = 0, startY = 0;
+      let lastTouchAt = 0;
 
-      card.addEventListener('touchstart', (e) => {
-        if (e.target.closest('button') || isActionLocked) return;
-        startX = e.touches[0].clientX;
-        isDragging = true;
-        card.style.transition = 'none';
-      }, { passive: true });
+      function point(e) {
+        return (e.touches && e.touches[0]) ? e.touches[0] : e;
+      }
 
-      card.addEventListener('touchmove', (e) => {
-        if (!isDragging) return;
-        currentX = e.touches[0].clientX - startX;
+      function begin(e) {
+        if (e.type === 'mousedown' && Date.now() - lastTouchAt < 800) return; // ignore emulated mouse after touch
+        if (e.type === 'touchstart') lastTouchAt = Date.now();
+        const t = e.target.closest ? e.target.closest('[data-hold-name], [data-hold-room]') : null;
+        if (!t) return;
+        const p = point(e);
+        startX = p.clientX;
+        startY = p.clientY;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if ("vibrate" in navigator) navigator.vibrate(60);
+          if (t.hasAttribute('data-hold-name')) {
+            openPersonModal(t.getAttribute('data-hold-name'));
+          } else {
+            openRoomModal(t.getAttribute('data-floor'), t.getAttribute('data-room'));
+          }
+        }, HOLD_MS);
+      }
 
-        card.style.transform = `translateX(${currentX}px)`;
-
-        bgRight.style.opacity = '0';
-        bgLate.style.opacity = '0';
-        bgAbsent.style.opacity = '0';
-
-        if (currentX > 50) {
-          bgRight.style.opacity = '1';
-        } else if (currentX < -50 && currentX >= -150) {
-          bgLate.style.opacity = '1';
-        } else if (currentX < -150) {
-          bgAbsent.style.opacity = '1';
+      function move(e) {
+        if (!timer) return;
+        const p = point(e);
+        if (Math.abs(p.clientX - startX) > 10 || Math.abs(p.clientY - startY) > 10) {
+          clearTimeout(timer);
         }
-      }, { passive: true });
+      }
 
-      card.addEventListener('touchend', (e) => {
-        if (!isDragging) return;
-        isDragging = false;
-        card.style.transition = 'transform 0.2s ease-out';
+      function cancel(e) {
+        if (e && e.type === 'touchend') lastTouchAt = Date.now();
+        clearTimeout(timer);
+      }
 
-        let ok = null;
-        if (currentX > 90) {
-          card.style.transform = 'translateX(100%)';
-          if ("vibrate" in navigator) navigator.vibrate(30);
-          ok = handleCheckIn(resName, floor, room, 'On Time');
-        } else if (currentX < -50 && currentX >= -150) {
-          card.style.transform = 'translateX(-100%)';
-          if ("vibrate" in navigator) navigator.vibrate(30);
-          ok = handleCheckIn(resName, floor, room, 'Late');
-        } else if (currentX < -150) {
-          card.style.transform = 'translateX(-100%)';
-          if ("vibrate" in navigator) navigator.vibrate(50);
-          ok = handleCheckIn(resName, floor, room, 'Absent');
-        } else {
-          card.style.transform = 'translateX(0px)';
-        }
-        if (ok === false) card.style.transform = 'translateX(0px)';
-        currentX = 0;
+      document.addEventListener('touchstart', begin, { passive: true });
+      document.addEventListener('touchmove', move, { passive: true });
+      document.addEventListener('touchend', cancel);
+      document.addEventListener('touchcancel', cancel);
+      document.addEventListener('mousedown', begin);
+      document.addEventListener('mousemove', move);
+      document.addEventListener('mouseup', cancel);
+      document.addEventListener('contextmenu', (e) => {
+        if (e.target.closest && e.target.closest('[data-hold-name], [data-hold-room]')) e.preventDefault();
       });
     }
 
-    function showError(msg) {
-      let box = document.getElementById('errorBanner');
-      if (!box) {
-        box = document.createElement('div');
-        box.id = 'errorBanner';
-        box.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:999;background:#b71c1c;color:#fff;font-size:12px;padding:8px 12px;';
-        box.onclick = () => box.remove();
-        document.body.appendChild(box);
-      }
-      box.textContent = "Error (tap to hide): " + msg;
+    // ---------- mashkon / knas ----------
+    let currentPenaltyName = null;
+    let penaltyType = 'mashkon';
+
+    function isPenaltyActive(p, today) {
+      return !p.returnedOn && p.start <= today && today <= p.end;
     }
 
-    window.addEventListener('error', (e) => showError(e.message + " (line " + e.lineno + ")"));
-    window.addEventListener('unhandledrejection', (e) => showError(String(e.reason)));
-
-    function getOffenderBadgeHtml(residentName) {
-      try {
-        return buildBadge(residentName);
-      } catch (err) {
-        return '';
-      }
+    function getPenaltyIcons(name) {
+      const today = todayStr();
+      const list = Array.isArray(penalties[name]) ? penalties[name] : [];
+      // only a mashkon shows on the main page; a knas is kept in the history only
+      return list.filter(p => p.type === 'mashkon' && isPenaltyActive(p, today)).map(p => {
+        const title = `Mashkon${p.note ? ': ' + p.note : ''}${p.reason ? ' - ' + p.reason : ''} (until ${shortDate(p.end)})`;
+        return `<span class="penalty-icon" title="${esc(title)}">🔒 till ${shortDay(p.end)}</span>`;
+      }).join('');
     }
 
-    function buildBadge(residentName) {
-      const lateHistory = Object.prototype.hasOwnProperty.call(offenderData, residentName) ? offenderData[residentName] : null;
-      if (!Array.isArray(lateHistory) || lateHistory.length === 0) return '';
+    function openPersonModal(name) {
+      currentPenaltyName = name;
+      document.getElementById('personModalName').textContent = name;
+      document.getElementById('penaltyNote').value = '';
+      document.getElementById('penaltyReason').value = '';
+      document.getElementById('penaltyDays').value = 1;
+      setPenaltyType('mashkon');
+      updatePenaltyRange();
+      renderPenaltyHistory();
+      openModal('personModal');
+    }
 
-      const count = lateHistory.length;
-      const details = `(${lateHistory.join(', ')})`;
+    function setPenaltyType(t) {
+      penaltyType = t;
+      document.getElementById('segMashkon').classList.toggle('active', t === 'mashkon');
+      document.getElementById('segKnas').classList.toggle('active', t === 'knas');
+    }
 
-      if (count === 1) {
-        return `<span class="offender-badge tier-1">🟡 1x <span class="offender-details">${details}</span></span>`;
-      } else if (count === 2) {
-        return `<span class="offender-badge tier-2">🟠 2x <span class="offender-details">${details}</span></span>`;
-      } else {
-        return `<span class="offender-badge tier-3">🚨 ${count}x LATE (PAST 6 DAYS) <span class="offender-details">${details}</span></span>`;
+    function setPenaltyDays(n) {
+      document.getElementById('penaltyDays').value = n;
+      updatePenaltyRange();
+    }
+
+    function updatePenaltyRange() {
+      const days = parseInt(document.getElementById('penaltyDays').value, 10);
+      const el = document.getElementById('penaltyRange');
+      if (!days || days < 1) { el.textContent = ''; return; }
+      const start = todayStr();
+      el.textContent = `From ${shortDate(start)} until ${shortDate(addDays(start, days))}`;
+    }
+
+    function givePenalty() {
+      if (!currentPenaltyName) return;
+      const days = parseInt(document.getElementById('penaltyDays').value, 10);
+      if (!days || days < 1 || days > 90) {
+        alert('Pick a number of days between 1 and 90.');
+        return;
       }
+      const note = document.getElementById('penaltyNote').value.trim();
+      const reason = document.getElementById('penaltyReason').value.trim();
+      const start = todayStr();
+      const entry = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        type: penaltyType,
+        note: note,
+        reason: reason,
+        start: start,
+        days: days,
+        end: addDays(start, days),
+        returnedOn: null
+      };
+      if (!Array.isArray(penalties[currentPenaltyName])) penalties[currentPenaltyName] = [];
+      penalties[currentPenaltyName].push(entry);
+      saveJSON('dormPenalties', penalties);
+      sendToGoogleSheet({ action: 'penalty_add', id: entry.id, name: currentPenaltyName, type: entry.type, note: entry.note, reason: entry.reason, start: entry.start, days: entry.days, end: entry.end });
+      document.getElementById('penaltyNote').value = '';
+      document.getElementById('penaltyReason').value = '';
+      renderPenaltyHistory();
+      render();
+    }
+
+    function returnPenalty(id) {
+      const list = penalties[currentPenaltyName] || [];
+      const p = list.find(x => x.id === id);
+      if (!p) return;
+      p.returnedOn = todayStr();
+      saveJSON('dormPenalties', penalties);
+      sendToGoogleSheet({ action: 'penalty_return', id: p.id, returnedOn: p.returnedOn });
+      renderPenaltyHistory();
+      render();
+    }
+
+    function deletePenalty(id) {
+      if (!confirm('Delete this entry from the history?')) return;
+      penalties[currentPenaltyName] = (penalties[currentPenaltyName] || []).filter(x => x.id !== id);
+      saveJSON('dormPenalties', penalties);
+      sendToGoogleSheet({ action: 'penalty_delete', id: id });
+      renderPenaltyHistory();
+      render();
+    }
+
+    function renderPenaltyHistory() {
+      const box = document.getElementById('penaltyHistory');
+      box.innerHTML = '';
+      const list = (penalties[currentPenaltyName] || []).slice().reverse();
+      if (list.length === 0) {
+        box.innerHTML = '<div class="empty-note">No mashkons or knases yet.</div>';
+        return;
+      }
+      const today = todayStr();
+      list.forEach(p => {
+        const isMashkon = p.type === 'mashkon';
+        const icon = isMashkon ? '🔒' : '💸';
+        const kind = isMashkon ? 'Mashkon' : 'Knas';
+        let status, cls;
+        if (p.returnedOn) {
+          status = (isMashkon ? 'Given back ' : 'Done ') + shortDate(p.returnedOn);
+          cls = 'done';
+        } else if (today > p.end) {
+          status = 'Ended ' + shortDate(p.end) + (isMashkon ? ' - not marked given back' : '');
+          cls = 'ended';
+        } else {
+          status = 'Active until ' + shortDate(p.end);
+          cls = 'active';
+        }
+        const item = document.createElement('div');
+        item.className = 'penalty-item';
+        item.innerHTML = `
+          <div><b>${icon} ${kind}</b>${p.note ? ' - ' + esc(p.note) : ''}</div>
+          ${p.reason ? `<div class="pi-reason">Why: ${esc(p.reason)}</div>` : ''}
+          <div class="pi-dates">${esc(shortDate(p.start))} to ${esc(shortDate(p.end))} (${p.days} day${p.days === 1 ? '' : 's'})</div>
+          <div class="pi-status ${cls}">${esc(status)}</div>
+          <div class="pi-buttons">
+            ${p.returnedOn ? '' : `<button class="pi-return" onclick="returnPenalty('${p.id}')">${isMashkon ? 'Give back' : 'Mark done'}</button>`}
+            <button class="pi-delete" onclick="deletePenalty('${p.id}')">Delete</button>
+          </div>`;
+        box.appendChild(item);
+      });
+    }
+
+    // ---------- room: earlier lights out ----------
+    let currentRoom = null;
+
+    function openRoomModal(floor, room) {
+      currentRoom = { floor, room };
+      document.getElementById('roomModalTitle').textContent = `${floor} - ${room}`;
+      document.getElementById('roomNormalTime').textContent = fmtTime12(document.getElementById('curfewTime').value);
+      const existing = getActiveRoomOverride(floor, room);
+      document.getElementById('roomTime').value = existing ? existing.time : '21:30';
+      document.getElementById('roomUntil').value = existing ? existing.until : todayStr();
+      document.getElementById('roomClearBtn').classList.toggle('hidden', !existing);
+      openModal('roomModal');
+    }
+
+    function saveRoomOverride() {
+      if (!currentRoom) return;
+      const time = document.getElementById('roomTime').value;
+      const until = document.getElementById('roomUntil').value;
+      if (!time || !until) {
+        alert('Pick both a time and a date.');
+        return;
+      }
+      if (until < todayStr()) {
+        alert('That date has already passed.');
+        return;
+      }
+      roomOverrides[roomKey(currentRoom.floor, currentRoom.room)] = { time: time, until: until };
+      saveJSON('dormRoomOverrides', roomOverrides);
+      sendToGoogleSheet({ action: 'room_set', key: roomKey(currentRoom.floor, currentRoom.room), time: time, until: until });
+      closeModal('roomModal');
+      render();
+    }
+
+    function clearRoomOverride() {
+      if (!currentRoom) return;
+      delete roomOverrides[roomKey(currentRoom.floor, currentRoom.room)];
+      saveJSON('dormRoomOverrides', roomOverrides);
+      sendToGoogleSheet({ action: 'room_clear', key: roomKey(currentRoom.floor, currentRoom.room) });
+      closeModal('roomModal');
+      render();
+    }
+
+    // ---------- drawing the screen ----------
+    function nameBlockHtml(res) {
+      return `
+        <div class="resident-name-container" data-hold-name="${esc(res)}">
+          <span class="resident-name">${esc(res)}</span>
+          ${getPenaltyIcons(res)}
+          ${safeLateBadges(res)}
+        </div>`;
+    }
+
+    function roomTitleHtml(section) {
+      return `<span class="room-title" data-hold-room="1" data-floor="${esc(section.floor)}" data-room="${esc(section.room)}">${esc(section.room)} ${roomFlagHtml(section.floor, section.room)}</span>`;
     }
 
     function render() {
       const mainView = document.getElementById('viewMain');
       const checkedView = document.getElementById('viewChecked');
-      
+
       mainView.innerHTML = '';
       checkedView.innerHTML = '';
 
@@ -770,38 +1353,30 @@
       document.getElementById('progressText').innerText = `${markedCount} Marked / ${unmarkedCount} Unmarked (${percentage}%)`;
       document.getElementById('progressFill').style.width = `${percentage}%`;
 
+      let lastFloorMain = null;
+      let lastFloorChecked = null;
+
       initialData.forEach(section => {
-        let mainRoomNodes = [];
+        const rows = [];
         let checkedRoomHtml = '';
 
         section.residents.forEach(res => {
           const statusObj = checkIns[res];
-          const badgeHtml = getOffenderBadgeHtml(res);
 
           if (!statusObj) {
-            const swipeContainer = document.createElement('div');
-            swipeContainer.className = 'swipe-container';
-            swipeContainer.innerHTML = `
-              <div class="swipe-bg swipe-bg-right">ON TIME</div>
-              <div class="swipe-bg swipe-bg-late">LATE</div>
-              <div class="swipe-bg swipe-bg-absent">ABSENT</div>
-              <div class="resident-row">
-                <div class="resident-name-container">
-                  <span class="resident-name">${res}</span>
-                  ${badgeHtml}
-                </div>
-                <div class="btn-group">
-                  <button class="btn btn-ontime">On Time</button>
-                  <button class="btn btn-late">Late</button>
-                </div>
+            const row = document.createElement('div');
+            row.className = 'resident-row';
+            row.innerHTML = `
+              ${nameBlockHtml(res)}
+              <div class="btn-group">
+                <button class="btn btn-ontime">On Time</button>
+                <button class="btn btn-late">Late</button>
               </div>`;
 
-            attachSwipeHandler(swipeContainer, res, section.floor, section.room);
-            
-            const btnOnTime = swipeContainer.querySelector('.btn-ontime');
-            const btnLate = swipeContainer.querySelector('.btn-late');
+            const btnOnTime = row.querySelector('.btn-ontime');
+            const btnLate = row.querySelector('.btn-late');
 
-            setupHoldEvents(btnOnTime, 
+            setupHoldEvents(btnOnTime,
               () => handleCheckIn(res, section.floor, section.room, 'On Time'),
               () => handleCheckIn(res, section.floor, section.room, 'Absent')
             );
@@ -809,14 +1384,14 @@
             setupHoldEvents(btnLate,
               () => handleCheckIn(res, section.floor, section.room, 'Late'),
               () => {
-                const customMins = prompt(`Enter minutes late for ${res}:`, calculateLateMinutes());
+                const customMins = prompt(`Enter minutes late for ${res}:`, calculateLateMinutes(getRoomCurfew(section.floor, section.room)));
                 if (customMins !== null) {
-                  handleCheckIn(res, section.floor, section.room, 'Late', parseInt(customMins) || 0);
+                  handleCheckIn(res, section.floor, section.room, 'Late', parseInt(customMins, 10) || 0);
                 }
               }
             );
 
-            mainRoomNodes.push(swipeContainer);
+            rows.push(row);
           } else {
             let badgeClass = 'badge-ontime';
             let label = 'On Time';
@@ -830,42 +1405,43 @@
 
             checkedRoomHtml += `
               <div class="resident-row">
-                <div class="resident-name-container">
-                  <span class="resident-name">${res}</span>
-                  ${badgeHtml}
-                </div>
+                ${nameBlockHtml(res)}
                 <div>
                   <span class="badge ${badgeClass}">${label}</span>
-                  <button class="btn btn-reset" onclick="resetResident('${res}')">Undo</button>
+                  <button class="btn btn-reset" onclick="resetResident('${esc(res)}')">Undo</button>
                 </div>
               </div>`;
           }
         });
 
-        if (mainRoomNodes.length > 0) {
+        if (rows.length > 0) {
           const cardDiv = document.createElement('div');
           cardDiv.className = 'room-card';
           cardDiv.innerHTML = `
             <div class="room-header">
-              <span class="room-title">${section.room}</span>
-              <button class="btn-room-ontime" onclick="markRoomOnTime('${section.floor}', '${section.room}')">All On Time</button>
+              ${roomTitleHtml(section)}
+              <button class="btn-room-ontime" onclick="markRoomOnTime('${esc(section.floor)}', '${esc(section.room)}')">All On Time</button>
             </div>`;
-          
-          mainRoomNodes.forEach(node => cardDiv.appendChild(node));
 
-          const floorHeader = document.createElement('div');
-          floorHeader.className = 'floor-title';
-          floorHeader.innerText = section.floor;
+          rows.forEach(node => cardDiv.appendChild(node));
 
-          mainView.appendChild(floorHeader);
+          if (lastFloorMain !== section.floor) {
+            const floorHeader = document.createElement('div');
+            floorHeader.className = 'floor-title';
+            floorHeader.innerText = section.floor;
+            mainView.appendChild(floorHeader);
+            lastFloorMain = section.floor;
+          }
           mainView.appendChild(cardDiv);
         }
 
         if (checkedRoomHtml !== '') {
+          const floorTitle = (lastFloorChecked !== section.floor) ? `<div class="floor-title">${esc(section.floor)}</div>` : '';
+          lastFloorChecked = section.floor;
           checkedView.innerHTML += `
-            <div class="floor-title">${section.floor}</div>
+            ${floorTitle}
             <div class="room-card">
-              <div class="room-title">${section.room}</div>
+              <div class="room-title" data-hold-room="1" data-floor="${esc(section.floor)}" data-room="${esc(section.room)}">${esc(section.room)} ${roomFlagHtml(section.floor, section.room)}</div>
               ${checkedRoomHtml}
             </div>`;
         }
@@ -874,6 +1450,7 @@
       document.getElementById('countChecked').innerText = markedCount;
     }
 
+    // ---------- undo bar ----------
     let toastTimer = null;
 
     function showUndoToast(message, onUndo) {
@@ -896,23 +1473,27 @@
       document.getElementById('toast').classList.add('hidden');
     }
 
+    // ---------- summary ----------
     function buildSummaryText() {
-      const dateStr = getAdjustedDate(new Date());
+      const dateStr = todayStr();
       const late = [];
       const absent = [];
       const unmarked = [];
-      const repeat = [];
+      const bigWeek = [];
+      const smallWeek = [];
       let onTime = 0;
 
       initialData.forEach(section => {
         section.residents.forEach(res => {
           const rec = checkIns[res];
-          const prior = Array.isArray(offenderData[res]) ? offenderData[res].length : 0;
+          const info = getLateInfo(res);
+          if (info.big >= 2) bigWeek.push(`${res} (${info.big}x big)`);
+          if (info.small >= 3) smallWeek.push(`${res} (${info.small}x small)`);
           if (!rec) {
             unmarked.push(res);
           } else if (rec.status === 'Late') {
-            late.push(rec.minutesLate > 0 ? `${res} (${rec.minutesLate}m)` : res);
-            if (prior + 1 >= 3) repeat.push(`${res} (${prior + 1}x)`);
+            const m = Number(rec.minutesLate) || 0;
+            late.push(m > 0 ? `${res} (${m}m${m >= BIG_LATE_MINS ? ' BIG' : ''})` : res);
           } else if (rec.status === 'Absent') {
             absent.push(res);
           } else {
@@ -928,7 +1509,8 @@
       if (unmarked.length) lines.push(`Not marked yet: ${unmarked.length}`);
       if (late.length) { lines.push('', 'LATE:'); late.forEach(x => lines.push('- ' + x)); }
       if (absent.length) { lines.push('', 'ABSENT:'); absent.forEach(x => lines.push('- ' + x)); }
-      if (repeat.length) { lines.push('', '3+ LATES IN THE PAST 6 DAYS:'); repeat.forEach(x => lines.push('- ' + x)); }
+      if (bigWeek.length) { lines.push('', '2+ BIG LATES THIS WEEK:'); bigWeek.forEach(x => lines.push('- ' + x)); }
+      if (smallWeek.length) { lines.push('', '3+ SMALL LATES THIS WEEK:'); smallWeek.forEach(x => lines.push('- ' + x)); }
       if (unmarked.length) { lines.push('', 'NOT MARKED YET:'); unmarked.forEach(x => lines.push('- ' + x)); }
       return lines.join('\n');
     }
@@ -936,11 +1518,7 @@
     function openSummary() {
       document.getElementById('summaryText').textContent = buildSummaryText();
       document.getElementById('copyBtn').textContent = 'Copy';
-      document.getElementById('summaryModal').classList.remove('hidden');
-    }
-
-    function closeSummary() {
-      document.getElementById('summaryModal').classList.add('hidden');
+      openModal('summaryModal');
     }
 
     function copySummary() {
@@ -977,11 +1555,14 @@
       }
     }
 
-    // FIX: refresh late history whenever the app comes back to the foreground
+    // refresh late history whenever the app comes back to the foreground
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) fetchOffenderData();
     });
+    // also check for changes made on other devices once a minute
+    setInterval(() => { if (!document.hidden) fetchOffenderData(); }, 60000);
 
+    setupLongPress();
     checkAutoReset();
     render();
     updateSyncStatus();
